@@ -2,53 +2,88 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Laboratorio: Análisis con Parquet</title>
+    <title>Laboratorio de Econometría - Jacob Araya</title>
     <style>
-        body { background-color: #0d1117; color: #c9d1d9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; }
-        .instructions { background-color: #161b22; border: 1px solid #30363d; padding: 15px; border-radius: 6px; margin-bottom: 20px; color: #8b949e; }
-        .code-window { 
-            background-color: #010409; border: 1px solid #30363d; padding: 30px; border-radius: 8px;
-            font-family: 'Consolas', 'Monaco', 'Courier New', monospace; font-size: 15px; line-height: 1.6;
-            user-select: none; position: relative;
+        /* Aquí definimos el diseño (CSS) */
+        body { 
+            background-color: #0d1117; 
+            color: #c9d1d9; 
+            font-family: 'Segoe UI', sans-serif; 
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
-        .keyword { color: #ff7b72; } /* Funciones/Keywords */
-        .string { color: #a5d6ff; }  /* Cadenas de texto */
-        .comment { color: #8b949e; font-style: italic; } /* Comentarios */
-        .function { color: #d2a8ff; } /* Funciones específicas */
+        .instructions { 
+            background-color: #161b22; 
+            border: 1px solid #30363d; 
+            padding: 15px; 
+            border-radius: 6px; 
+            margin-bottom: 20px; 
+            width: 90%;
+            max-width: 900px;
+        }
+        .code-window { 
+            background-color: #010409; 
+            border: 1px solid #30363d; 
+            padding: 30px; 
+            border-radius: 8px;
+            font-family: 'Consolas', monospace; 
+            font-size: 15px; 
+            line-height: 1.6;
+            width: 90%;
+            max-width: 900px;
+            /* Estas líneas aseguran que se vea TODO */
+            height: auto; 
+            min-height: 500px;
+            overflow: visible;
+            /* Bloqueo visual de selección */
+            user-select: none; 
+            -webkit-user-select: none;
+        }
+        .keyword { color: #ff7b72; } 
+        .string { color: #a5d6ff; }  
+        .comment { color: #8b949e; font-style: italic; } 
+        .function { color: #d2a8ff; }
     </style>
 </head>
 <body oncontextmenu="return false;">
 
     <div class="instructions">
-        <strong>⚠️ Instrucciones:</strong> Asegúrate de tener el archivo <code>base_datos.parquet</code> en tu carpeta de trabajo de RStudio antes de comenzar a digitar.
+        <strong>💻 Laboratorio: Modelos de Pronóstico</strong><br>
+        Instrucciones: Digita el siguiente código en tu sesión de RStudio. 
+        No olvides cargar la base <code>datos_ventas_predictivo.parquet</code>.
     </div>
 
     <div class="code-window">
-<span class="comment"># ---------------------------------------------------------</span><br>
-<span class="comment"># LABORATORIO: MANEJO DE BIG DATA Y ECONOMETRÍA</span><br>
-<span class="comment"># ---------------------------------------------------------</span><br><br>
+        <span class="comment"># --- INICIO DEL SCRIPT ---</span><br><br>
+        
+        <span class="keyword">library</span>(arrow)<br>
+        <span class="keyword">library</span>(dplyr)<br>
+        <span class="keyword">library</span>(ggplot2)<br><br>
 
-<span class="keyword">library</span>(arrow)<br>
-<span class="keyword">library</span>(dplyr)<br><br>
+        <span class="comment"># 1. Carga de datos local</span><br>
+        df <- <span class="function">read_parquet</span>(<span class="string">"datos_ventas_predictivo.parquet"</span>)<br><br>
 
-<span class="comment"># 1. Lectura local del archivo Parquet</span><br>
-<span class="comment"># Asegúrate de configurar tu Working Directory (setwd) correctamente</span><br>
-df <- <span class="function">read_parquet</span>(<span class="string">"base_datos.parquet"</span>)<br><br>
+        <span class="comment"># 2. Análisis Descriptivo</span><br>
+        <span class="function">summary</span>(df)<br><br>
 
-<span class="comment"># 2. Exploración de la estructura</span><br>
-<span class="function">glimpse</span>(df)<br><br>
+        <span class="comment"># 3. Modelamiento</span><br>
+        modelo_lineal <- <span class="function">lm</span>(ventas ~ ., data = df)<br>
+        <span class="function">print</span>(modelo_lineal)<br><br>
 
-<span class="comment"># 3. Ejemplo de modelo econométrico</span><br>
-modelo <- <span class="function">lm</span>(ingreso ~ educacion + experiencia, data = df)<br>
-<span class="function">summary</span>(modelo)<br><br>
-
-<span class="comment"># Fin del script</span>
+        <span class="comment"># --- Agrega aquí el resto de tu código ---</span><br>
+        <span class="comment"># El contenedor se expandirá automáticamente hacia abajo</span>
+        <br><br><br><br>
     </div>
 
     <script>
-        // Bloqueo total de teclado para evitar inspección y copia
+        // Bloqueo de teclado
         document.onkeydown = function(e) {
-            if(e.ctrlKey || e.metaKey) return false;
+            if(e.ctrlKey || e.metaKey) {
+                alert("Para este ejercicio es necesario digitar el código manualmente.");
+                return false;
+            }
         };
     </script>
 </body>
