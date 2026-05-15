@@ -2,89 +2,102 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Laboratorio de Econometría - Jacob Araya</title>
+    <title>Laboratorio de Modelos de Pronóstico - Jacob Araya</title>
     <style>
-        /* Aquí definimos el diseño (CSS) */
+        /* Diseño oscuro inspirado en GitHub y RStudio Dark */
         body { 
             background-color: #0d1117; 
             color: #c9d1d9; 
-            font-family: 'Segoe UI', sans-serif; 
-            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, sans-serif; 
+            padding: 40px;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
+        .container { width: 100%; max-width: 900px; }
         .instructions { 
             background-color: #161b22; 
             border: 1px solid #30363d; 
-            padding: 15px; 
-            border-radius: 6px; 
-            margin-bottom: 20px; 
-            width: 90%;
-            max-width: 900px;
+            padding: 20px; 
+            border-radius: 8px; 
+            margin-bottom: 25px;
+            font-size: 15px;
         }
+        /* Ventana de código flexible y protegida */
         .code-window { 
             background-color: #010409; 
-            border: 1px solid #30363d; 
-            padding: 30px; 
-            border-radius: 8px;
-            font-family: 'Consolas', monospace; 
-            font-size: 15px; 
-            line-height: 1.6;
-            width: 90%;
-            max-width: 900px;
-            /* Estas líneas aseguran que se vea TODO */
-            height: auto; 
-            min-height: 500px;
-            overflow: visible;
-            /* Bloqueo visual de selección */
-            user-select: none; 
+            border: 1px solid #444c56; 
+            padding: 35px; 
+            border-radius: 10px;
+            font-family: 'Consolas', 'Monaco', monospace; 
+            font-size: 14.5px; 
+            line-height: 1.7;
+            height: auto;       /* Permite que crezca según el script */
+            min-height: 400px;
+            overflow: visible;  /* Asegura que no se corte el texto */
+            user-select: none;  /* Bloquea la selección de texto */
             -webkit-user-select: none;
+            position: relative;
         }
+        /* Colores de sintaxis */
         .keyword { color: #ff7b72; } 
         .string { color: #a5d6ff; }  
         .comment { color: #8b949e; font-style: italic; } 
         .function { color: #d2a8ff; }
+        .number { color: #79c0ff; }
     </style>
 </head>
-<body oncontextmenu="return false;">
-
+<body oncontextmenu="return false;"> <div class="container">
     <div class="instructions">
-        <strong>💻 Laboratorio: Modelos de Pronóstico</strong><br>
-        Instrucciones: Digita el siguiente código en tu sesión de RStudio. 
-        No olvides cargar la base <code>datos_ventas_predictivo.parquet</code>.
+        <strong>📈 Laboratorio: Modelos de Pronóstico en Business Analytics</strong><br><br>
+        1. Descarga el archivo <code>datos_ventas_predictivo.parquet</code> desde el repositorio.<br>
+        2. Colócalo en tu carpeta de trabajo de RStudio.<br>
+        3. <strong>IMPORTANTE:</strong> Para fijar el aprendizaje, debes digitar el código manualmente.
     </div>
 
     <div class="code-window">
-        <span class="comment"># --- INICIO DEL SCRIPT ---</span><br><br>
-        
+        <span class="comment"># ---------------------------------------------------------</span><br>
+        <span class="comment"># ANÁLISIS PREDICTIVO DE VENTAS</span><br>
+        <span class="comment"># Prof. Jacob Araya</span><br>
+        <span class="comment"># ---------------------------------------------------------</span><br><br>
+
         <span class="keyword">library</span>(arrow)<br>
         <span class="keyword">library</span>(dplyr)<br>
-        <span class="keyword">library</span>(ggplot2)<br><br>
+        <span class="keyword">library</span>(ggplot2)<br>
+        <span class="keyword">library</span>(forecast)<br><br>
 
-        <span class="comment"># 1. Carga de datos local</span><br>
+        <span class="comment"># 1. Carga de la base de datos (Lectura Local)</span><br>
+        <span class="comment"># El archivo debe estar en la misma carpeta que tu script .R</span><br>
         df <- <span class="function">read_parquet</span>(<span class="string">"datos_ventas_predictivo.parquet"</span>)<br><br>
 
-        <span class="comment"># 2. Análisis Descriptivo</span><br>
+        <span class="comment"># 2. Exploración inicial de los datos</span><br>
+        <span class="function">glimpse</span>(df)<br>
         <span class="function">summary</span>(df)<br><br>
 
-        <span class="comment"># 3. Modelamiento</span><br>
+        <span class="comment"># 3. Modelamiento de Tendencias</span><br>
         modelo_lineal <- <span class="function">lm</span>(ventas ~ ., data = df)<br>
-        <span class="function">print</span>(modelo_lineal)<br><br>
+        <span class="function">summary</span>(modelo_lineal)<br><br>
 
-        <span class="comment"># --- Agrega aquí el resto de tu código ---</span><br>
-        <span class="comment"># El contenedor se expandirá automáticamente hacia abajo</span>
-        <br><br><br><br>
+        <span class="comment"># 4. Visualización de Pronóstico</span><br>
+        <span class="function">ggplot</span>(df, <span class="function">aes</span>(x = fecha, y = ventas)) +<br>
+        &nbsp;&nbsp;<span class="function">geom_line</span>(color = <span class="string">"#238636"</span>) +<br>
+        &nbsp;&nbsp;<span class="function">theme_minimal</span>() +<br>
+        &nbsp;&nbsp;<span class="function">labs</span>(title = <span class="string">"Evolución Histórica de Ventas"</span>)<br><br>
+
+        <span class="comment"># --- FIN DEL LABORATORIO ---</span><br>
+        <span class="comment"># El script continúa hasta la última línea digitada...</span>
     </div>
+</div>
 
-    <script>
-        // Bloqueo de teclado
-        document.onkeydown = function(e) {
-            if(e.ctrlKey || e.metaKey) {
-                alert("Para este ejercicio es necesario digitar el código manualmente.");
-                return false;
-            }
-        };
-    </script>
+<script>
+    // Bloqueo de atajos de teclado (Ctrl+C, Ctrl+V, Ctrl+U, etc.)
+    document.onkeydown = function(e) {
+        if (e.ctrlKey || e.metaKey) {
+            alert("Atención: El objetivo pedagógico es que digites el código manualmente.");
+            return false;
+        }
+    };
+</script>
+
 </body>
 </html>
